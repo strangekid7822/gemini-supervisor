@@ -38,7 +38,7 @@ gemini
 # 3. Install Gemini Supervisor
 git clone https://github.com/strangekid7822/gemini-supervisor.git
 cd gemini-supervisor
-pip3 install -e .
+pip3 install -e . --break-system-packages
 
 # 4. Add to Claude Code
 claude mcp add gemini-supervisor "python3" -m gemini_supervisor.server -s user
@@ -186,6 +186,9 @@ python3 -m gemini_supervisor.server
 
 # Check Python imports
 python3 -c "import gemini_supervisor"
+
+# If installation fails due to externally managed environment
+pip3 install -e . --break-system-packages
 ```
 
 ### Mission Planning Fails
