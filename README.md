@@ -11,55 +11,45 @@ An MCP (Model Context Protocol) server that allows Claude to autonomously superv
 
 ## 🚀 Quick Start
 
-### Prerequisites
-
-1. **Node.js 18+** (for Gemini CLI)
-2. **Python 3.8+** (for the MCP server)
-3. **Gemini CLI** installed and authenticated
+### ⚡ One-Command Installation (Easiest)
 
 ```bash
-# Install Gemini CLI
+curl -fsSL https://raw.githubusercontent.com/strangekid7822/gemini-supervisor/main/install-easy.sh | bash
+```
+
+This automatically installs:
+- Node.js (if needed)
+- Gemini CLI
+- Python dependencies
+- Configures Claude Code
+- Sets up authentication
+
+### 🔧 Manual Installation
+
+**Prerequisites:** Python 3.8+, Node.js 18+
+
+```bash
+# 1. Install Gemini CLI
 npm install -g @google/gemini-cli
 
-# Authenticate (choose Google login for free tier)
+# 2. Authenticate Gemini (choose Google login)
 gemini
-```
 
-### Installation
-
-**Option 1: Global Installation (Recommended)**
-```bash
-# Clone or copy this directory
+# 3. Install Gemini Supervisor
+git clone https://github.com/strangekid7822/gemini-supervisor.git
 cd gemini-supervisor
-
-# Install globally
-pip3 install .
-
-# Add to Claude Code globally (works in any directory)
-claude mcp add gemini-supervisor gemini-supervisor -s user
-```
-
-**Option 2: Local Installation**
-```bash
-# Clone or copy this directory
-cd gemini-supervisor
-
-# Install locally
 pip3 install -e .
 
-# Add to Claude Code for this project only
-claude mcp add gemini-supervisor "python3" -m gemini_supervisor.server -s local
+# 4. Add to Claude Code
+claude mcp add gemini-supervisor "python3" -m gemini_supervisor.server -s user
 ```
 
-**Option 3: Manual Setup**
-Add this to your Claude Code MCP configuration manually:
-
+**Manual MCP Configuration:**
 ```json
 {
   "gemini-supervisor": {
     "command": "python3",
-    "args": ["-m", "gemini_supervisor.server"],
-    "env": {}
+    "args": ["-m", "gemini_supervisor.server"]
   }
 }
 ```
